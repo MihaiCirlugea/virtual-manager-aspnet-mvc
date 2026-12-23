@@ -1,0 +1,41 @@
+﻿@model IEnumerable<PAW_PROJECT.Models.ApplicationUser>
+
+<div class="table-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white fw-bold m-0">Panou Administrare - Utilizatori</h2>
+        <span class="badge bg-danger px-3 py-2 rounded-pill fw-bold">Zonă Restricționată</span>
+    </div>
+
+    <table class="table table-dark table-hover align-middle m-0">
+        <thead>
+            <tr>
+                <th>ID Utilizator</th>
+                <th>Adresă Email</th>
+                <th>Status Confirmat</th>
+                <th>Scurtătura Profil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td class="text-muted small">@user.Id</td>
+                    <td class="fw-bold text-info">@user.Email</td>
+                    <td>
+                        @if (user.EmailConfirmed)
+                        {
+                            <span class="text-success">● Activ</span>
+                        }
+                        else
+                        {
+                            <span class="text-warning">● Neconfirmat</span>
+                        }
+                    </td>
+                    <td>
+                        <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-uppercase" style="width: 32px; height: 32px; background: #22d3ee; color: #0f172a;" aria-hidden="true">@user.Email?[..1]</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
